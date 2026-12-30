@@ -123,6 +123,7 @@ build-web: assets
 	@sed -i.bak 's/^const BUILD_DATE := .*/const BUILD_DATE := "'"$$(date -u +%Y-%m-%dT%H:%M:%SZ)"'"/' scripts/build_info.gd && rm -f scripts/build_info.gd.bak
 	mkdir -p $(BUILD_DIR)/web
 	godot --headless --export-release "Web" $(BUILD_DIR)/web/index.html
+	python3 tools/inject_head.py $(BUILD_DIR)/web/index.html tools/build/head_include.html
 	@# Reset build_info.gd back to dev
 	@sed -i.bak 's/^const BUILD_DATE := .*/const BUILD_DATE := "dev"/' scripts/build_info.gd && rm -f scripts/build_info.gd.bak
 	@# Optimize wasm with wasm-opt (from binaryen) if available
